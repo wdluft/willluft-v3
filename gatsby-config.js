@@ -13,13 +13,15 @@ module.exports = {
         path: `${__dirname}/src/images`,
       },
     },
+    `gatsby-plugin-image`,
     `gatsby-transformer-sharp`,
     {
       resolve: `gatsby-plugin-sharp`,
       options: {
-        useMozJpeg: false,
         stripMetadata: true,
-        defaultQuality: 75,
+        defaults: {
+          quality: 75,
+        },
       },
     },
     {
@@ -34,7 +36,6 @@ module.exports = {
         icon: `src/images/Logo.png`, // This path is relative to the root of the site.
       },
     },
-    `gatsby-source-fontawesome`,
     // this (optional) plugin enables Progressive Web App + Offline functionality
     // To learn more, visit: https://gatsby.dev/offline
     // `gatsby-plugin-offline`,

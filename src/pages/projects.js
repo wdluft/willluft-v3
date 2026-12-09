@@ -30,9 +30,7 @@ export default Projects;
 export const fluidImage = graphql`
   fragment fluidImage on File {
     childImageSharp {
-      fluid(maxWidth: 1080) {
-        ...GatsbyImageSharpFluid
-      }
+      gatsbyImageData(width: 1080, layout: CONSTRAINED)
     }
   }
 `;

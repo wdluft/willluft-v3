@@ -3,19 +3,19 @@ import PropTypes from 'prop-types';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faGithub } from '@fortawesome/free-brands-svg-icons';
 import { faLink } from '@fortawesome/free-solid-svg-icons';
-import Img from 'gatsby-image';
+import { GatsbyImage } from 'gatsby-plugin-image';
 import { ProjectsSectionWrapper } from '../styles/elements';
 
 const Project = ({ project, image }) => {
   let projectImg;
   if (project.img === 'ManaMaker') {
-    projectImg = image.ManaMaker.childImageSharp.fluid;
+    projectImg = image.ManaMaker.childImageSharp.gatsbyImageData;
   } else if (project.img === 'RandomCommander') {
-    projectImg = image.RandomCommander.childImageSharp.fluid;
+    projectImg = image.RandomCommander.childImageSharp.gatsbyImageData;
   } else if (project.img === 'BecomeByDoing') {
-    projectImg = image.BecomeByDoing.childImageSharp.fluid;
+    projectImg = image.BecomeByDoing.childImageSharp.gatsbyImageData;
   } else {
-    projectImg = image.TomatoTimer.childImageSharp.fluid;
+    projectImg = image.TomatoTimer.childImageSharp.gatsbyImageData;
   }
 
   return (
@@ -23,7 +23,7 @@ const Project = ({ project, image }) => {
       <div>
         <h2>{project.title}</h2>
         <a href={project.siteURL} target="_blank" rel="noopener noreferrer">
-          <Img fluid={projectImg} />
+          <GatsbyImage image={projectImg} alt={project.title} />
         </a>
         <p>{project.desc}</p>
         <div className="projectLinks">
